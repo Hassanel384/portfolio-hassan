@@ -14,7 +14,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" style={{ padding: "90px 0" }}>
+    <section id="contact" style={{ padding: "90px 0", background: "#f8fafc", borderTop: "1px solid #e2e8f0" }}>
       <div className="container">
         <div className="section-header">
           <h2>Contactez-moi</h2>
@@ -25,57 +25,57 @@ export default function ContactSection() {
           
           {/* Info Card */}
           <div className="glass-card" style={{ padding: "36px" }}>
-            <h3 style={{ fontSize: "1.4rem", marginBottom: "24px" }}>Coordonnées Directes</h3>
+            <h3 style={{ fontSize: "1.4rem", marginBottom: "24px", color: "#0f172a" }}>Coordonnées Directes</h3>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-                <div style={{ width: "44px", height: "44px", borderRadius: "10px", background: "rgba(212, 175, 55, 0.15)", display: "flex", alignItems: "center", justifyCenter: "center" }}>
-                  <Mail size={22} style={{ color: "var(--accent-gold)", margin: "auto" }} />
+                <div style={{ width: "44px", height: "44px", borderRadius: "10px", background: "#eff6ff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Mail size={22} style={{ color: "#2563eb" }} />
                 </div>
                 <div>
-                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Email</p>
-                  <a href={`mailto:${personalInfo.email}`} style={{ color: "#fff", textDecoration: "none", fontWeight: "600" }}>
+                  <p style={{ fontSize: "0.85rem", color: "#64748b" }}>Email</p>
+                  <a href={`mailto:${personalInfo.email}`} style={{ color: "#0f172a", textDecoration: "none", fontWeight: "600" }}>
                     {personalInfo.email}
                   </a>
                 </div>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-                <div style={{ width: "44px", height: "44px", borderRadius: "10px", background: "rgba(16, 185, 129, 0.15)", display: "flex", alignItems: "center", justifyCenter: "center" }}>
-                  <Phone size={22} style={{ color: "var(--accent-emerald)", margin: "auto" }} />
+                <div style={{ width: "44px", height: "44px", borderRadius: "10px", background: "#ecfdf5", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Phone size={22} style={{ color: "#059669" }} />
                 </div>
                 <div>
-                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Téléphone</p>
-                  <a href={`tel:${personalInfo.phone.replace(/\s/g, "")}`} style={{ color: "#fff", textDecoration: "none", fontWeight: "600" }}>
+                  <p style={{ fontSize: "0.85rem", color: "#64748b" }}>Téléphone</p>
+                  <a href={`tel:${personalInfo.phone.replace(/\s/g, "")}`} style={{ color: "#0f172a", textDecoration: "none", fontWeight: "600" }}>
                     {personalInfo.phone}
                   </a>
                 </div>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-                <div style={{ width: "44px", height: "44px", borderRadius: "10px", background: "rgba(59, 130, 246, 0.15)", display: "flex", alignItems: "center", justifyCenter: "center" }}>
-                  <MapPin size={22} style={{ color: "var(--accent-blue)", margin: "auto" }} />
+                <div style={{ width: "44px", height: "44px", borderRadius: "10px", background: "#fef3c7", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <MapPin size={22} style={{ color: "#d97706" }} />
                 </div>
                 <div>
-                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Localisation</p>
-                  <p style={{ color: "#fff", fontWeight: "600" }}>{personalInfo.location}</p>
+                  <p style={{ fontSize: "0.85rem", color: "#64748b" }}>Localisation</p>
+                  <p style={{ color: "#0f172a", fontWeight: "600" }}>{personalInfo.location}</p>
                 </div>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-                <div style={{ width: "44px", height: "44px", borderRadius: "10px", background: "rgba(139, 92, 246, 0.15)", display: "flex", alignItems: "center", justifyCenter: "center" }}>
-                  <Linkedin size={22} style={{ color: "var(--accent-purple)", margin: "auto" }} />
+                <div style={{ width: "44px", height: "44px", borderRadius: "10px", background: "#f3e8ff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Linkedin size={22} style={{ color: "#7c3aed" }} />
                 </div>
                 <div>
-                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>LinkedIn</p>
-                  <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-gold-light)", textDecoration: "none", fontWeight: "600" }}>
+                  <p style={{ fontSize: "0.85rem", color: "#64748b" }}>LinkedIn</p>
+                  <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: "#2563eb", textDecoration: "none", fontWeight: "600" }}>
                     linkedin.com/in/hassan-elouakhchachi
                   </a>
                 </div>
               </div>
             </div>
 
-            <div style={{ marginTop: "32px", paddingTop: "24px", borderTop: "1px solid var(--border-color)" }}>
+            <div style={{ marginTop: "32px", paddingTop: "24px", borderTop: "1px solid #e2e8f0" }}>
               <a href={personalInfo.cvPath} download className="btn-secondary" style={{ width: "100%", justifyContent: "center" }}>
                 <FileText size={18} /> Télécharger mon CV au format PDF
               </a>
@@ -84,18 +84,18 @@ export default function ContactSection() {
 
           {/* Contact Form */}
           <div className="glass-card" style={{ padding: "36px" }}>
-            <h3 style={{ fontSize: "1.4rem", marginBottom: "24px" }}>Envoyer un Message</h3>
+            <h3 style={{ fontSize: "1.4rem", marginBottom: "24px", color: "#0f172a" }}>Envoyer un Message</h3>
 
             {submitted ? (
-              <div style={{ background: "rgba(16, 185, 129, 0.1)", border: "1px solid var(--accent-emerald)", padding: "24px", borderRadius: "12px", textAlign: "center" }}>
-                <CheckCircle2 size={48} style={{ color: "var(--accent-emerald)", margin: "0 auto 16px auto" }} />
-                <h4 style={{ fontSize: "1.2rem", marginBottom: "8px" }}>Message bien envoyé !</h4>
-                <p style={{ color: "var(--text-muted)" }}>Merci pour votre intérêt. Je vous répondrai dans les plus brefs délais.</p>
+              <div style={{ background: "#ecfdf5", border: "1px solid #a7f3d0", padding: "24px", borderRadius: "12px", textAlign: "center" }}>
+                <CheckCircle2 size={48} style={{ color: "#059669", margin: "0 auto 16px auto" }} />
+                <h4 style={{ fontSize: "1.2rem", marginBottom: "8px", color: "#065f46" }}>Message bien envoyé !</h4>
+                <p style={{ color: "#047857" }}>Merci pour votre intérêt. Je vous répondrai dans les plus brefs délais.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                 <div>
-                  <label style={{ display: "block", fontSize: "0.9rem", color: "var(--text-muted)", marginBottom: "8px" }}>Nom & Prénom / Entreprise</label>
+                  <label style={{ display: "block", fontSize: "0.9rem", color: "#475569", marginBottom: "8px", fontWeight: "500" }}>Nom & Prénom / Entreprise</label>
                   <input
                     type="text"
                     required
@@ -105,17 +105,17 @@ export default function ContactSection() {
                     style={{
                       width: "100%",
                       padding: "12px 16px",
-                      background: "#090c14",
-                      border: "1px solid var(--border-color)",
+                      background: "#ffffff",
+                      border: "1px solid #cbd5e1",
                       borderRadius: "8px",
-                      color: "#fff",
+                      color: "#0f172a",
                       fontFamily: "inherit"
                     }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "0.9rem", color: "var(--text-muted)", marginBottom: "8px" }}>Votre Adresse Email</label>
+                  <label style={{ display: "block", fontSize: "0.9rem", color: "#475569", marginBottom: "8px", fontWeight: "500" }}>Votre Adresse Email</label>
                   <input
                     type="email"
                     required
@@ -125,17 +125,17 @@ export default function ContactSection() {
                     style={{
                       width: "100%",
                       padding: "12px 16px",
-                      background: "#090c14",
-                      border: "1px solid var(--border-color)",
+                      background: "#ffffff",
+                      border: "1px solid #cbd5e1",
                       borderRadius: "8px",
-                      color: "#fff",
+                      color: "#0f172a",
                       fontFamily: "inherit"
                     }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "0.9rem", color: "var(--text-muted)", marginBottom: "8px" }}>Message</label>
+                  <label style={{ display: "block", fontSize: "0.9rem", color: "#475569", marginBottom: "8px", fontWeight: "500" }}>Message</label>
                   <textarea
                     rows={4}
                     required
@@ -145,10 +145,10 @@ export default function ContactSection() {
                     style={{
                       width: "100%",
                       padding: "12px 16px",
-                      background: "#090c14",
-                      border: "1px solid var(--border-color)",
+                      background: "#ffffff",
+                      border: "1px solid #cbd5e1",
                       borderRadius: "8px",
-                      color: "#fff",
+                      color: "#0f172a",
                       fontFamily: "inherit",
                       resize: "vertical"
                     }}
@@ -165,8 +165,8 @@ export default function ContactSection() {
         </div>
 
         {/* Footer */}
-        <footer style={{ marginTop: "80px", paddingTop: "32px", borderTop: "1px solid var(--border-color)", textAlign: "center", color: "var(--text-dim)", fontSize: "0.9rem" }}>
-          © {new Date().getFullYear()} Hassan ELOUAKHCHACHI — Site Portfolio conçu avec React & Next.js. Tous droits réservés.
+        <footer style={{ marginTop: "80px", paddingTop: "32px", borderTop: "1px solid #e2e8f0", textAlign: "center", color: "#64748b", fontSize: "0.95rem", fontWeight: "500" }}>
+          Portfolio Hassan Elouakhchachi. Tous droits réservés.
         </footer>
       </div>
     </section>

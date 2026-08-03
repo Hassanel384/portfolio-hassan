@@ -20,11 +20,11 @@ export default function ProjectShowcase() {
   };
 
   return (
-    <section id="projects" style={{ padding: "90px 0" }}>
+    <section id="projects" style={{ padding: "90px 0", background: "#f8fafc", borderTop: "1px solid #e2e8f0" }}>
       <div className="container">
         <div className="section-header">
           <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", marginBottom: "16px" }} className="tag">
-            <Sparkles size={14} /> Réalisations Phares & Maquettes Projet
+            <Sparkles size={14} style={{ color: "#2563eb" }} /> Réalisations Phares & Maquettes Projet
           </div>
           <h2>Projets & Démo Expériences</h2>
           <p>
@@ -44,8 +44,8 @@ export default function ProjectShowcase() {
                     <span className="tag tag-emerald" style={{ marginBottom: "12px", display: "inline-block" }}>
                       {project.company} • {project.period}
                     </span>
-                    <h3 style={{ fontSize: "1.8rem", marginBottom: "8px" }}>{project.title}</h3>
-                    <p style={{ color: "var(--accent-gold-light)", fontWeight: "600" }}>Rôle : {project.role}</p>
+                    <h3 style={{ fontSize: "1.8rem", marginBottom: "8px", color: "#0f172a" }}>{project.title}</h3>
+                    <p style={{ color: "#2563eb", fontWeight: "600" }}>Rôle : {project.role}</p>
                   </div>
 
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -55,17 +55,17 @@ export default function ProjectShowcase() {
                   </div>
                 </div>
 
-                <p style={{ color: "var(--text-muted)", fontSize: "1.05rem", marginBottom: "28px", lineHeight: "1.7" }}>
+                <p style={{ color: "#475569", fontSize: "1.05rem", marginBottom: "28px", lineHeight: "1.7" }}>
                   {project.description}
                 </p>
 
                 {/* Highlights List */}
-                <div style={{ background: "rgba(0, 0, 0, 0.25)", padding: "20px", borderRadius: "12px", marginBottom: "32px", border: "1px solid var(--border-color)" }}>
-                  <h4 style={{ fontSize: "1rem", color: "var(--accent-gold)", marginBottom: "12px" }}>Réalisations & Actions Clés :</h4>
+                <div style={{ background: "#f1f5f9", padding: "20px", borderRadius: "12px", marginBottom: "32px", border: "1px solid #e2e8f0" }}>
+                  <h4 style={{ fontSize: "1rem", color: "#0f172a", marginBottom: "12px" }}>Réalisations & Actions Clés :</h4>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "12px" }}>
                     {project.highlights.map((item, idx) => (
-                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "var(--text-main)", fontSize: "0.95rem" }}>
-                        <CheckCircle2 size={18} style={{ color: "var(--accent-emerald)", flexShrink: 0, marginTop: "2px" }} />
+                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "#334155", fontSize: "0.95rem" }}>
+                        <CheckCircle2 size={18} style={{ color: "#059669", flexShrink: 0, marginTop: "2px" }} />
                         <span>{item}</span>
                       </div>
                     ))}
@@ -101,31 +101,32 @@ export default function ProjectShowcase() {
                           position: "relative",
                           borderRadius: "12px",
                           overflow: "hidden",
-                          border: "1px solid var(--border-color)",
+                          border: "1px solid #e2e8f0",
                           cursor: "pointer",
                           height: "180px",
-                          background: "#000"
+                          background: "#ffffff",
+                          boxShadow: "0 4px 12px rgba(0,0,0,0.05)"
                         }}
                         className="glass-card"
                       >
                         <img
                           src={img.src}
                           alt={img.title}
-                          style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.85, transition: "transform 0.3s ease" }}
+                          style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.3s ease" }}
                           onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
                           onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
                         />
                         <div style={{
                           position: "absolute",
                           inset: 0,
-                          background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%)",
+                          background: "linear-gradient(to top, rgba(15,23,42,0.85) 0%, transparent 60%)",
                           padding: "12px",
                           display: "flex",
                           flexDirection: "column",
                           justifyContent: "flex-end"
                         }}>
-                          <span style={{ fontSize: "0.85rem", fontWeight: "600", color: "#fff", display: "flex", alignItems: "center", gap: "6px" }}>
-                            <Eye size={14} style={{ color: "var(--accent-gold)" }} /> {img.title}
+                          <span style={{ fontSize: "0.85rem", fontWeight: "600", color: "#ffffff", display: "flex", alignItems: "center", gap: "6px" }}>
+                            <Eye size={14} style={{ color: "#60a5fa" }} /> {img.title}
                           </span>
                         </div>
                       </div>
@@ -144,13 +145,14 @@ export default function ProjectShowcase() {
                           position: "relative",
                           borderRadius: "12px",
                           overflow: "hidden",
-                          border: "1px solid var(--border-color)",
+                          border: "1px solid #e2e8f0",
                           cursor: "pointer",
                           height: "200px",
-                          background: "#0b0e14",
+                          background: "#ffffff",
                           display: "flex",
                           alignItems: "center",
-                          justifyContent: "center"
+                          justifyContent: "center",
+                          boxShadow: "0 4px 12px rgba(0,0,0,0.05)"
                         }}
                         className="glass-card"
                       >
@@ -159,17 +161,17 @@ export default function ProjectShowcase() {
                             width: "54px",
                             height: "54px",
                             borderRadius: "50%",
-                            background: "rgba(212, 175, 55, 0.2)",
-                            border: "1px solid var(--accent-gold)",
+                            background: "#eff6ff",
+                            border: "1px solid #2563eb",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
                             margin: "0 auto 12px auto"
                           }}>
-                            <Play size={24} style={{ color: "var(--accent-gold)", marginLeft: "4px" }} />
+                            <Play size={24} style={{ color: "#2563eb", marginLeft: "4px" }} />
                           </div>
-                          <p style={{ fontSize: "0.9rem", fontWeight: "600", color: "#fff" }}>{vid.title}</p>
-                          <span className="tag" style={{ fontSize: "0.75rem", marginTop: "8px" }}>Cliquer pour lire en grand</span>
+                          <p style={{ fontSize: "0.9rem", fontWeight: "600", color: "#0f172a" }}>{vid.title}</p>
+                          <span className="tag" style={{ fontSize: "0.75rem", marginTop: "8px", background: "#f1f5f9" }}>Cliquer pour lire en grand</span>
                         </div>
                       </div>
                     ))}

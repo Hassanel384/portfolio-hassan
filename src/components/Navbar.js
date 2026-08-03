@@ -1,26 +1,22 @@
 "use client";
 
-import React, { useState } from "react";
-import { Download, Menu, X, Sparkles } from "lucide-react";
+import React from "react";
+import { Download, Sparkles } from "lucide-react";
 import { personalInfo } from "../data/projectsData";
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
   return (
     <nav className="navbar">
       <div className="container nav-container">
         <a href="#hero" className="nav-logo">
-          <Sparkles className="w-5 h-5 text-gold" style={{ color: "var(--accent-gold)" }} />
-          Hassan <span>ELOUAKHCHACHI</span>
+          <Sparkles className="w-5 h-5 text-blue" style={{ color: "#2563eb" }} />
+          Portfolio
         </a>
 
         <ul className="nav-links">
           <li><a href="#about">À propos</a></li>
           <li><a href="#projects">Réalisations (Talya & Claritas)</a></li>
           <li><a href="#experience">Parcours CV</a></li>
-          <li><a href="#react-code">Code & React</a></li>
-          <li><a href="#deployment">Déploiement Web</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
 
