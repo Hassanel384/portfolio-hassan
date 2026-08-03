@@ -32,19 +32,19 @@ export default function ProjectShowcase() {
           </p>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "60px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "50px" }}>
           {projects.map((project) => {
             const currentTab = activeTabMap[project.id] || "images";
 
             return (
-              <div key={project.id} className="glass-card" style={{ padding: "36px" }}>
+              <div key={project.id} className="glass-card">
                 {/* Project Header */}
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "20px", marginBottom: "24px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px", marginBottom: "20px" }}>
                   <div>
                     <span className="tag tag-emerald" style={{ marginBottom: "12px", display: "inline-block" }}>
                       {project.company} • {project.period}
                     </span>
-                    <h3 style={{ fontSize: "1.8rem", marginBottom: "8px", color: "#0f172a" }}>{project.title}</h3>
+                    <h3 style={{ fontSize: "1.7rem", marginBottom: "8px", color: "#0f172a" }}>{project.title}</h3>
                     <p style={{ color: "#2563eb", fontWeight: "600" }}>Rôle : {project.role}</p>
                   </div>
 
@@ -55,36 +55,36 @@ export default function ProjectShowcase() {
                   </div>
                 </div>
 
-                <p style={{ color: "#475569", fontSize: "1.05rem", marginBottom: "28px", lineHeight: "1.7" }}>
+                <p style={{ color: "#475569", fontSize: "1.02rem", marginBottom: "24px", lineHeight: "1.7" }}>
                   {project.description}
                 </p>
 
                 {/* Highlights List */}
-                <div style={{ background: "#f1f5f9", padding: "20px", borderRadius: "12px", marginBottom: "32px", border: "1px solid #e2e8f0" }}>
-                  <h4 style={{ fontSize: "1rem", color: "#0f172a", marginBottom: "12px" }}>Réalisations & Actions Clés :</h4>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "12px" }}>
+                <div style={{ background: "#f1f5f9", padding: "18px", borderRadius: "12px", marginBottom: "28px", border: "1px solid #e2e8f0", overflow: "hidden" }}>
+                  <h4 style={{ fontSize: "1rem", color: "#0f172a", marginBottom: "14px" }}>Réalisations & Actions Clés :</h4>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
                     {project.highlights.map((item, idx) => (
-                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "#334155", fontSize: "0.95rem" }}>
+                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "#334155", fontSize: "0.93rem", lineHeight: "1.5" }}>
                         <CheckCircle2 size={18} style={{ color: "#059669", flexShrink: 0, marginTop: "2px" }} />
-                        <span>{item}</span>
+                        <span style={{ wordBreak: "break-word" }}>{item}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Media Switcher Tabs */}
-                <div style={{ display: "flex", gap: "16px", marginBottom: "24px" }}>
+                <div className="media-tabs-container" style={{ display: "flex", gap: "12px", marginBottom: "24px", flexWrap: "wrap" }}>
                   <button
                     className={`code-tab-btn ${currentTab === "images" ? "active" : ""}`}
                     onClick={() => handleTabChange(project.id, "images")}
-                    style={{ display: "flex", alignItems: "center", gap: "8px" }}
+                    style={{ display: "inline-flex", alignItems: "center", gap: "8px", textAlign: "center" }}
                   >
                     <ImageIcon size={18} /> Captures d'Écran & Dashboards ({project.images.length})
                   </button>
                   <button
                     className={`code-tab-btn ${currentTab === "videos" ? "active" : ""}`}
                     onClick={() => handleTabChange(project.id, "videos")}
-                    style={{ display: "flex", alignItems: "center", gap: "8px" }}
+                    style={{ display: "inline-flex", alignItems: "center", gap: "8px", textAlign: "center" }}
                   >
                     <Video size={18} /> Vidéos & Démo Mobile ({project.videos.length})
                   </button>
@@ -92,7 +92,7 @@ export default function ProjectShowcase() {
 
                 {/* Images Grid */}
                 {currentTab === "images" && (
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: "20px" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "16px" }}>
                     {project.images.map((img, idx) => (
                       <div
                         key={idx}
@@ -105,9 +105,8 @@ export default function ProjectShowcase() {
                           cursor: "pointer",
                           height: "180px",
                           background: "#ffffff",
-                          boxShadow: "0 4px 12px rgba(0,0,0,0.05)"
+                          boxShadow: "0 4px 12px rgba(0,0,0,0.04)"
                         }}
-                        className="glass-card"
                       >
                         <img
                           src={img.src}
@@ -136,7 +135,7 @@ export default function ProjectShowcase() {
 
                 {/* Videos Grid */}
                 {currentTab === "videos" && (
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "20px" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: "16px" }}>
                     {project.videos.map((vid, idx) => (
                       <div
                         key={idx}
@@ -147,31 +146,31 @@ export default function ProjectShowcase() {
                           overflow: "hidden",
                           border: "1px solid #e2e8f0",
                           cursor: "pointer",
-                          height: "200px",
+                          height: "190px",
                           background: "#ffffff",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          boxShadow: "0 4px 12px rgba(0,0,0,0.05)"
+                          boxShadow: "0 4px 12px rgba(0,0,0,0.04)",
+                          padding: "12px"
                         }}
-                        className="glass-card"
                       >
-                        <div style={{ textAlign: "center", zIndex: 2, padding: "16px" }}>
+                        <div style={{ textAlign: "center", zIndex: 2 }}>
                           <div style={{
-                            width: "54px",
-                            height: "54px",
+                            width: "50px",
+                            height: "50px",
                             borderRadius: "50%",
                             background: "#eff6ff",
                             border: "1px solid #2563eb",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
-                            margin: "0 auto 12px auto"
+                            margin: "0 auto 10px auto"
                           }}>
-                            <Play size={24} style={{ color: "#2563eb", marginLeft: "4px" }} />
+                            <Play size={22} style={{ color: "#2563eb", marginLeft: "4px" }} />
                           </div>
-                          <p style={{ fontSize: "0.9rem", fontWeight: "600", color: "#0f172a" }}>{vid.title}</p>
-                          <span className="tag" style={{ fontSize: "0.75rem", marginTop: "8px", background: "#f1f5f9" }}>Cliquer pour lire en grand</span>
+                          <p style={{ fontSize: "0.88rem", fontWeight: "600", color: "#0f172a" }}>{vid.title}</p>
+                          <span className="tag" style={{ fontSize: "0.75rem", marginTop: "8px", background: "#f1f5f9" }}>Cliquer pour lire</span>
                         </div>
                       </div>
                     ))}
