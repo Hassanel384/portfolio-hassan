@@ -4,7 +4,7 @@ export const personalInfo = {
   location: "Casablanca, Maroc",
   email: "Hassanel384@gmail.com",
   phone: "06 63 04 64 46",
-  linkedin: "https://linkedin.com/in/hassan-elouakhchachi",
+  linkedin: "https://www.linkedin.com/in/hassan-elouakhchachi-344385140/",
   cvPath: "/Hassan_ELOUAKHCHACHI_CV.pdf",
   profileSummary: `Diplômé d'une Licence en économie et gestion, je suis un professionnel passionné du Marketing Digital 360°, du Développement Web et de la conception UI/UX. Fort d'une solide expérience sur des projets e-commerce d'envergure (Talya Jewelry, Claritas, Halli Bijouterie), j'allie compétences techniques (WordPress, WooCommerce, Shopify, React/Next.js, SEO, serveurs web) et vision stratégique (Meta Ads, Google Ads, TikTok Ads, création de contenu vidéo).`
 };

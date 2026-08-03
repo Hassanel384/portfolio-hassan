@@ -15,7 +15,7 @@ export default function Navbar() {
 
         <ul className="nav-links">
           <li><a href="#about">À propos</a></li>
-          <li><a href="#projects">Réalisations (Talya & Claritas)</a></li>
+          <li><a href="#projects">Réalisations</a></li>
           <li><a href="#experience">Parcours CV</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>

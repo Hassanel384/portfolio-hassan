@@ -69,7 +69,7 @@ export default function ContactSection() {
                 <div>
                   <p style={{ fontSize: "0.85rem", color: "#64748b" }}>LinkedIn</p>
                   <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: "#2563eb", textDecoration: "none", fontWeight: "600" }}>
-                    linkedin.com/in/hassan-elouakhchachi
+                    Profil LinkedIn
                   </a>
                 </div>
               </div>
