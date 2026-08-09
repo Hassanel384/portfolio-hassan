@@ -11,16 +11,14 @@ export default function ScrollSection({ id, children, className = "", style = {}
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.disconnect(); // Stop observing once visible — pas besoin de ré-animer
         }
       },
-      {
-        threshold: 0.25 // Déclenche l'animation quand 25% de la section apparaît
-      }
+      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    const el = sectionRef.current;
+    if (el) observer.observe(el);
 
     return () => observer.disconnect();
   }, []);
@@ -29,7 +27,7 @@ export default function ScrollSection({ id, children, className = "", style = {}
     <section
       ref={sectionRef}
       id={id}
-      className={`snap-section ${className}`}
+      className={`page-section ${className}`}
       style={style}
     >
       <div className={`reveal-item ${isVisible ? "is-visible" : ""}`}>

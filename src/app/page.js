@@ -11,15 +11,15 @@ import ScrollSection from "../components/ScrollSection";
 
 export default function Home() {
   return (
-    <div style={{ backgroundColor: "#ffffff" }}>
+    <>
       <Navbar />
 
-      <main className="scroll-snap-container">
+      <main>
         <ScrollSection id="hero">
           <Hero />
         </ScrollSection>
 
-        <ScrollSection id="about" style={{ background: "#f8fafc" }}>
+        <ScrollSection id="about" style={{ background: "#f8fafc", borderTop: "1px solid #e2e8f0" }}>
           <About />
         </ScrollSection>
 
@@ -27,14 +27,14 @@ export default function Home() {
           <ProjectShowcase />
         </ScrollSection>
 
-        <ScrollSection id="experience" style={{ background: "#f8fafc" }}>
+        <ScrollSection id="experience" style={{ background: "#f8fafc", borderTop: "1px solid #e2e8f0" }}>
           <ExperienceTimeline />
         </ScrollSection>
 
-        <ScrollSection id="contact">
+        <ScrollSection id="contact" style={{ borderTop: "1px solid #e2e8f0" }}>
           <ContactSection />
         </ScrollSection>
       </main>
-    </div>
+    </>
   );
 }
