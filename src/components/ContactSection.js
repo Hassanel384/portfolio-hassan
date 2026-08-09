@@ -2,15 +2,47 @@
 
 import React, { useState } from "react";
 import { personalInfo } from "../data/projectsData";
-import { Mail, Phone, MapPin, Linkedin, Send, CheckCircle2, FileText } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Send, CheckCircle2, FileText, Loader2 } from "lucide-react";
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/hassanel384@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: `Nouveau message Portfolio de ${formData.name}`,
+          Nom: formData.name,
+          Email: formData.email,
+          Message: formData.message,
+          _captcha: "false"
+        })
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+      } else {
+        // Fallback mailto
+        window.location.href = `mailto:hassanel384@gmail.com?subject=${encodeURIComponent("Message Portfolio de " + formData.name)}&body=${encodeURIComponent(formData.message + "\n\nEmail: " + formData.email)}`;
+        setSubmitted(true);
+      }
+    } catch (err) {
+      // Fallback mailto sur erreur reseau
+      window.location.href = `mailto:hassanel384@gmail.com?subject=${encodeURIComponent("Message Portfolio de " + formData.name)}&body=${encodeURIComponent(formData.message + "\n\nEmail: " + formData.email)}`;
+      setSubmitted(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -18,7 +50,7 @@ export default function ContactSection() {
       <div className="container">
         <div className="section-header">
           <h2>Contactez-moi</h2>
-          <p>Envoyez-moi un message direct ou retrouvez mes coordonnées ci-dessous</p>
+          <p>Envoyez-moi un message direct sur mon adresse <strong>hassanel384@gmail.com</strong> ou retrouvez mes coordonnées ci-dessous</p>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "40px" }}>
@@ -89,8 +121,8 @@ export default function ContactSection() {
             {submitted ? (
               <div style={{ background: "#ecfdf5", border: "1px solid #a7f3d0", padding: "24px", borderRadius: "12px", textAlign: "center" }}>
                 <CheckCircle2 size={48} style={{ color: "#059669", margin: "0 auto 16px auto" }} />
-                <h4 style={{ fontSize: "1.2rem", marginBottom: "8px", color: "#065f46" }}>Message bien envoyé !</h4>
-                <p style={{ color: "#047857" }}>Merci pour votre intérêt. Je vous répondrai dans les plus brefs délais.</p>
+                <h4 style={{ fontSize: "1.2rem", marginBottom: "8px", color: "#065f46" }}>Message transmis avec succès !</h4>
+                <p style={{ color: "#047857" }}>Votre message a été envoyé vers <strong>hassanel384@gmail.com</strong>. Je vous répondrai dans les plus brefs délais.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -155,8 +187,16 @@ export default function ContactSection() {
                   />
                 </div>
 
-                <button type="submit" className="btn-primary" style={{ justifyContent: "center", width: "100%" }}>
-                  <Send size={18} /> Envoyer le Message
+                <button type="submit" disabled={submitting} className="btn-primary" style={{ justifyContent: "center", width: "100%", opacity: submitting ? 0.7 : 1 }}>
+                  {submitting ? (
+                    <>
+                      <Loader2 size={18} className="animate-spin" /> Envoi en cours...
+                    </>
+                  ) : (
+                    <>
+                      <Send size={18} /> Envoyer sur hassanel384@gmail.com
+                    </>
+                  )}
                 </button>
               </form>
             )}
